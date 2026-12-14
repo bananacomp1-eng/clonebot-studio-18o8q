@@ -36,8 +36,9 @@ fun AITaskPlannerScreen(
     }
 
     LaunchedEffect(currentTask) {
-        if (currentTask != null && promptInput.isEmpty()) {
-            promptInput = currentTask!!.prompt
+        val task = currentTask
+        if (task != null && promptInput.isEmpty()) {
+            promptInput = task.prompt
         }
     }
 
@@ -77,7 +78,7 @@ fun AITaskPlannerScreen(
             ) {
                 Button(
                     onClick = { viewModel.generateStepsFromPrompt(instanceId, promptInput) },
-                    modifier = Modifier.weight(1.dp),
+                    modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(containerColor = NeonCyan, contentColor = DeepSlate)
                 ) {
                     if (isGenerating) {
@@ -89,7 +90,7 @@ fun AITaskPlannerScreen(
 
                 OutlinedButton(
                     onClick = { viewModel.testRunTask(instanceId) },
-                    modifier = Modifier.weight(1.dp)
+                    modifier = Modifier.weight(1f)
                 ) {
                     Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(4.dp))

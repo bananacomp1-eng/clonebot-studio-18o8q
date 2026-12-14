@@ -4,13 +4,10 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.PixelFormat
 import android.view.Gravity
-import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.TextView
-
-import com.clonebot.studio.R
 
 class FloatingOverlayManager(private val context: Context) {
     private val windowManager = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
@@ -35,7 +32,6 @@ class FloatingOverlayManager(private val context: Context) {
                 y = 100
             }
 
-            // Create pill view programmatically to guarantee complete self-containment without XML inflation issues
             val container = android.widget.LinearLayout(context).apply {
                 orientation = android.widget.LinearLayout.HORIZONTAL
                 setPadding(28, 16, 28, 16)
@@ -43,7 +39,7 @@ class FloatingOverlayManager(private val context: Context) {
                 elevation = 16f
             }
 
-            val text = TextView(context).apply {
+            val tv = TextView(context).apply {
                 text = "🤖 $instanceName: $statusText"
                 setTextColor(android.graphics.Color.parseColor("#00E5FF"))
                 textSize = 13f
@@ -70,7 +66,7 @@ class FloatingOverlayManager(private val context: Context) {
                 }
             }
 
-            container.addView(text)
+            container.addView(tv)
             container.addView(pauseBtn)
             container.addView(stopBtn)
 

@@ -18,11 +18,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.clonebot.studio.data.CloneInstance
 import com.clonebot.studio.ui.theme.CardSlate
 import com.clonebot.studio.ui.theme.DeepSlate
@@ -176,7 +174,7 @@ fun CloneCard(
             ) {
                 Button(
                     onClick = onOpenApp,
-                    modifier = Modifier.weight(1.dp),
+                    modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(containerColor = NeonCyan, contentColor = DeepSlate)
                 ) {
                     Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -186,7 +184,7 @@ fun CloneCard(
 
                 OutlinedButton(
                     onClick = onAiTask,
-                    modifier = Modifier.weight(1.dp)
+                    modifier = Modifier.weight(1f)
                 ) {
                     Icon(Icons.Rounded.Build, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(4.dp))

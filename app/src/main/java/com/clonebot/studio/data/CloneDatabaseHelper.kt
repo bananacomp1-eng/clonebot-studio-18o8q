@@ -64,8 +64,9 @@ class CloneDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE
 
     fun getCloneDatabase(instanceId: Int): SQLiteDatabase {
         val dbFile = File(appContext.getDatabasePath("instance_$instanceId.db").path)
-        if (!dbFile.parentFile?.exists() == true) {
-            dbFile.parentFile?.mkdirs()
+        val parent = dbFile.parentFile
+        if (parent != null && !parent.exists()) {
+            parent.mkdirs()
         }
         val db = SQLiteDatabase.openOrCreateDatabase(dbFile, null)
         db.execSQL(

@@ -1,6 +1,5 @@
 package com.clonebot.studio.ui.screens
 
-import android.annotation.SuppressLint
 import android.view.ViewGroup
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -9,13 +8,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.clonebot.studio.services.FloatingOverlayManager
 import com.clonebot.studio.ui.theme.DeepSlate
@@ -29,7 +24,7 @@ fun CloneSandboxScreen(
     viewModel: CloneStudioViewModel,
     onBack: () -> Unit
 ) {
-    val context = androidx.compose.ui.platform.LocalContext.value
+    val context = androidx.compose.ui.platform.LocalContext.current
     val overlayManager = remember { FloatingOverlayManager(context) }
     var isOverlayActive by remember { mutableStateOf(false) }
 
