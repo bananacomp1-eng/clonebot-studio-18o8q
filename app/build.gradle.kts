@@ -11,14 +11,13 @@ android {
         applicationId = "com.clonebot.studio"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
+        buildConfigField("String", "GEMINI_API_KEY", "\"\"")
     }
     buildTypes {
         release { isMinifyEnabled = false }
-        debug {
-            buildConfigField("String", "GEMINI_API_KEY", "\"\"")
-        }
+        debug { }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
