@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Holographic overlapping cards + circuit gear -->
+    <path
+        android:pathData="M34,30h34a8,8 0,0 1,8 8v34a8,8 0,0 1,-8 8h-34a8,8 0,0 1,-8 -8v-34a8,8 0,0 1,8 -8z"
+        android:strokeWidth="3"
+        android:strokeColor="#00E5FF">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="26" android:startY="30" android:endX="76" android:endY="80" android:type="linear">
+                <item android:offset="0" android:color="#3300E5FF" />
+                <item android:offset="1" android:color="#1100E5FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M44,42h34a8,8 0,0 1,8 8v34a8,8 0,0 1,-8 8h-34a8,8 0,0 1,-8 -8v-34a8,8 0,0 1,8 -8z"
+        android:strokeWidth="3"
+        android:strokeColor="#7C4DFF">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="36" android:startY="42" android:endX="86" android:endY="92" android:type="linear">
+                <item android:offset="0" android:color="#447C4DFF" />
+                <item android:offset="1" android:color="#227C4DFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Center circuit gear node -->
+    <path
+        android:pathData="M54,46a8,8 0,1 1,0 16a8,8 0,1 1,0 -16z"
+        android:fillColor="#00E676" />
+    <path
+        android:pathData="M54,38v4 M54,66v4 M38,54h4 M66,54h4"
+        android:strokeWidth="3"
+        android:strokeColor="#00E676"
+        android:strokeLineCap="round" />
+</vector>
